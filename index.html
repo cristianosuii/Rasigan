@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Rasigan: Find the best, most authentic food spots all over Tamil Nadu and Chennai. An elite community for culinary connoisseurs.">
+  <title>Rasigan | Tamil Nadu's Elite Food Finder</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Background Steam / Bubble Particles Container -->
+  <div id="ambient-particles" class="ambient-particles"></div>
+
+  <!-- Main Grid Layout -->
+  <div class="app-container">
+    
+    <!-- Navbar -->
+    <header class="app-header">
+      <div class="header-content">
+        <a href="#" class="logo-container" id="logo-btn">
+          <svg class="logo-svg" viewBox="0 0 100 100" width="40" height="40">
+            <!-- Steaming Clay Pot (Chitti/Chatti) -->
+            <path d="M20,60 C20,80 80,80 80,60 C80,50 70,45 50,45 C30,45 20,50 20,60 Z" fill="#E71D36" stroke="#FF9F1C" stroke-width="3" />
+            <path d="M30,45 L70,45 C75,45 75,40 70,40 L30,40 C25,40 25,45 30,45 Z" fill="#FF9F1C" />
+            <!-- Steam lines -->
+            <path class="steam-line steam-1" d="M35,30 Q40,20 35,10" fill="none" stroke="rgba(255,159,28,0.7)" stroke-width="2" stroke-linecap="round" />
+            <path class="steam-line steam-2" d="M50,32 Q55,18 48,8" fill="none" stroke="rgba(255,159,28,0.7)" stroke-width="2.5" stroke-linecap="round" />
+            <path class="steam-line steam-3" d="M65,30 Q60,22 65,10" fill="none" stroke="rgba(255,159,28,0.7)" stroke-width="2" stroke-linecap="round" />
+          </svg>
+          <div class="logo-text">
+            <span class="logo-brand">Rasigan</span>
+            <span class="logo-tagline">Tamil Nadu Taste Trails</span>
+          </div>
+        </a>
+
+        <nav class="nav-links">
+          <button id="nav-spots" class="nav-btn active" onclick="switchTab('spots')">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a8 8 0 0 0-8 8c0 5.25 8 12 8 12s8-6.75 8-12a8 8 0 0 0-8-8z"/><circle cx="12" cy="10" r="3"/></svg>
+            Explore Spots
+          </button>
+          <button id="nav-community" class="nav-btn" onclick="switchTab('community')">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            Community Feed
+          </button>
+        </nav>
+
+        <div class="user-auth-section">
+          <div id="logged-out-view">
+            <button class="btn btn-primary" onclick="openAuthModal('signin')">Sign In</button>
+          </div>
+          <div id="logged-in-view" class="hidden">
+            <div class="user-profile-menu">
+              <span id="user-badge" class="user-badge">🍳 Chef Guest</span>
+              <button class="btn btn-secondary btn-sm" onclick="logoutUser()">Log Out</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      
+      <!-- Hero Section -->
+      <section class="hero-section">
+        <h1 class="hero-title">The Ultimate Quest for <span class="highlight">Ghee, Spice, & Perfect Rice</span></h1>
+        <p class="hero-subtitle">No artificial reviews. No standard ratings. Just local foodies hunting Chennai and Tamil Nadu's most legendary dining spots. Spice levels calibrated for actual humans.</p>
+      </section>
+
+      <!-- TAB 1: Spots Explorer -->
+      <section id="spots-section" class="tab-panel active">
+        <!-- Search & Filter Bar -->
+        <div class="filter-panel-glass">
+          <div class="search-row">
+            <div class="search-input-wrapper">
+              <svg class="search-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="text" id="search-input" placeholder="Search spots, dishes (e.g. Biryani, Halwa, Ghee Roast)..." oninput="filterSpots()">
+            </div>
+            
+            <div class="filter-group">
+              <div class="select-wrapper">
+                <select id="district-filter" onchange="filterSpots()">
+                  <option value="all">All Districts</option>
+                  <option value="Chennai">Chennai</option>
+                  <option value="Madurai">Madurai</option>
+                  <option value="Coimbatore">Coimbatore</option>
+                  <option value="Ambur">Ambur</option>
+                  <option value="Tirunelveli">Tirunelveli</option>
+                  <option value="Karaikudi">Karaikudi</option>
+                </select>
+              </div>
+
+              <div class="select-wrapper">
+                <select id="category-filter" onchange="filterSpots()">
+                  <option value="all">All Categories</option>
+                  <option value="Mess/Tiffin">Mess & Tiffin</option>
+                  <option value="Biryani Hub">Biryani Hub</option>
+                  <option value="Sweet Stall">Sweet Stall</option>
+                  <option value="Modern Bistro">Modern Bistro</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Spice Filter -->
+          <div class="spice-filter-container">
+            <span class="filter-label">Spice Level:</span>
+            <div class="spice-options">
+              <label class="spice-btn">
+                <input type="radio" name="spice-level" value="all" checked onchange="filterSpots()">
+                <span>All Levels</span>
+              </label>
+              <label class="spice-btn spice-mild">
+                <input type="radio" name="spice-level" value="Mild" onchange="filterSpots()">
+                <span>Mild 🥛</span>
+              </label>
+              <label class="spice-btn spice-hot">
+                <input type="radio" name="spice-level" value="Hot" onchange="filterSpots()">
+                <span>Hot 🔥</span>
+              </label>
+              <label class="spice-btn spice-inferno">
+                <input type="radio" name="spice-level" value="Chettinad Inferno" onchange="filterSpots()">
+                <span>Chettinad Inferno 🌶️🔥</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Spot Grid -->
+        <div id="spots-grid" class="spots-grid">
+          <!-- Dynamically populated -->
+        </div>
+      </section>
+
+      <!-- TAB 2: Community Feed -->
+      <section id="community-section" class="tab-panel">
+        <div class="community-layout">
+          
+          <!-- Post Composer -->
+          <div class="composer-card-glass">
+            <h3>Add a Spot Recommendation / Review</h3>
+            <p class="composer-sub">Your review will simmer on our servers before publication.</p>
+            
+            <form id="post-form" onsubmit="handlePostSubmit(event)">
+              <div class="form-group-row">
+                <div class="input-container">
+                  <label for="post-spot">Spot Name</label>
+                  <input type="text" id="post-spot" placeholder="e.g. Bhai Biryani, Mount Road" required>
+                </div>
+                <div class="input-container">
+                  <label for="post-district">District</label>
+                  <select id="post-district" required>
+                    <option value="Chennai">Chennai</option>
+                    <option value="Madurai">Madurai</option>
+                    <option value="Coimbatore">Coimbatore</option>
+                    <option value="Ambur">Ambur</option>
+                    <option value="Tirunelveli">Tirunelveli</option>
+                    <option value="Karaikudi">Karaikudi</option>
+                    <option value="Other">Other TN Town</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="post-comment">Your Review / Story</label>
+                <textarea id="post-comment" rows="3" placeholder="Tell us about their signature dish, the crowd, and if the spice levels made you cry..." required></textarea>
+              </div>
+
+              <!-- Simmer Status/Progress (Hidden initially) -->
+              <div id="simmer-loader" class="simmer-loader hidden">
+                <div class="pot-animation">
+                  <svg viewBox="0 0 100 100" width="50" height="50">
+                    <path d="M20,60 C20,80 80,80 80,60 Z" fill="#E71D36" />
+                    <line x1="15" y1="55" x2="85" y2="55" stroke="#FF9F1C" stroke-width="4" />
+                    <!-- Bubbles -->
+                    <circle class="bubble b-1" cx="35" cy="50" r="4" fill="rgba(255,159,28,0.7)" />
+                    <circle class="bubble b-2" cx="50" cy="45" r="5" fill="rgba(255,159,28,0.7)" />
+                    <circle class="bubble b-3" cx="65" cy="50" r="3" fill="rgba(255,159,28,0.7)" />
+                  </svg>
+                </div>
+                <div class="simmer-progress-bar">
+                  <div id="simmer-progress-fill" class="simmer-progress-fill"></div>
+                </div>
+                <span id="simmer-text">Grinding cardamom and simmering salna...</span>
+              </div>
+
+              <div class="composer-actions">
+                <div class="food-emoji-picker">
+                  <span class="emoji-picker-label">Dish Tag:</span>
+                  <div class="emoji-selector">
+                    <label class="emoji-option">
+                      <input type="radio" name="post-emoji" value="☕" checked>
+                      <span>☕ Coffee</span>
+                    </label>
+                    <label class="emoji-option">
+                      <input type="radio" name="post-emoji" value="🍛">
+                      <span>🍛 Rice</span>
+                    </label>
+                    <label class="emoji-option">
+                      <input type="radio" name="post-emoji" value="🥞">
+                      <span>🥞 Dosa/Tiffin</span>
+                    </label>
+                    <label class="emoji-option">
+                      <input type="radio" name="post-emoji" value="🍗">
+                      <span>🍗 Spicy Chicken</span>
+                    </label>
+                    <label class="emoji-option">
+                      <input type="radio" name="post-emoji" value="🍯">
+                      <span>🍯 Sweet/Halwa</span>
+                    </label>
+                  </div>
+                </div>
+                <button type="submit" id="submit-post-btn" class="btn btn-accent">Simmer & Post</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Community Feed List -->
+          <div class="feed-container">
+            <h2>Hot Discussions 🍲</h2>
+            <div id="community-feed" class="feed-list">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- App Footer -->
+    <footer class="app-footer">
+      <p>© 2026 Rasigan. Serviced hot and fresh. Made with 100% pure ghee and a sprinkle of chaos.</p>
+    </footer>
+
+  </div>
+
+  <!-- AUTHENTICATION MODAL (THE KITCHEN ENTRANCE) -->
+  <div id="auth-modal" class="modal-overlay hidden">
+    <div class="modal-card-glass" id="modal-card">
+      <button class="modal-close-btn" onclick="closeAuthModal()">×</button>
+      
+      <div id="auth-header">
+        <h2 id="auth-title">Enter the Elite Kitchen</h2>
+        <p id="auth-subtitle">Verify that you are a genuine rasigan (fan) of authentic Tamil cuisine.</p>
+      </div>
+
+      <!-- STEP 1: Basic credentials + Spicy Password Validation -->
+      <div id="auth-step-1" class="auth-step">
+        <form id="login-form" onsubmit="goToAuthStep2(event)">
+          <div class="form-group">
+            <label for="username">Your Chef Handle</label>
+            <input type="text" id="username" placeholder="e.g. BiryaniBaskaran" required>
+          </div>
+          <div class="form-group">
+            <label for="password">Enter Spicy Password</label>
+            <input type="password" id="password" placeholder="••••••••" required oninput="validateSpicyPassword()">
+            
+            <!-- Password spice indicators -->
+            <div class="password-criteria">
+              <div id="crit-length" class="criterion">
+                <span class="crit-icon">❌</span> Needs 8+ degrees length
+              </div>
+              <div id="crit-spicy" class="criterion">
+                <span class="crit-icon">❌</span> Needs 1+ Spicy element (Uppercase)
+              </div>
+              <div id="crit-crispy" class="criterion">
+                <span class="crit-icon">❌</span> Needs 1+ Crispy element (Special character: @,#,$,*,&,!)
+              </div>
+            </div>
+          </div>
+          <button type="submit" id="step-1-btn" class="btn btn-primary btn-block" disabled>Next Ingredient</button>
+        </form>
+      </div>
+
+      <!-- STEP 2: The Dodging Button Challenge -->
+      <div id="auth-step-2" class="auth-step hidden">
+        <div class="dodging-challenge-container">
+          <div class="challenge-icon">🍳</div>
+          <h3>Serve the Plate!</h3>
+          <p>Click the button below to transfer the food from the frying pan onto your plate.</p>
+          <div class="dodge-area" id="dodge-area">
+            <!-- The dodging button itself -->
+            <button id="dodge-btn" class="btn btn-accent dodge-btn">Serve Food</button>
+          </div>
+          <p id="dodge-counter" class="dodge-counter-text">Plate is empty. Attempts remaining: 4</p>
+        </div>
+      </div>
+
+      <!-- STEP 3: The Culinary CAPTCHA Puzzle (Assemble Kothu Parotta) -->
+      <div id="auth-step-3" class="auth-step hidden">
+        <div class="captcha-challenge-container">
+          <h3>Culinary CAPTCHA</h3>
+          <p class="captcha-desc">Arrange ingredients to assemble a perfect, steaming <strong>Kothu Parotta</strong>!</p>
+          <div class="captcha-guide">Order: <strong>Parotta ➡️ Salna ➡️ Egg ➡️ Onion ➡️ Chili</strong></div>
+          
+          <!-- Frying Pan visual container -->
+          <div class="frying-pan-container" id="frying-pan">
+            <div class="pan-handle"></div>
+            <div class="pan-inner" id="pan-inner">
+              <div class="pan-label">Kothu Pan</div>
+              <div id="pan-ingredients" class="pan-ingredients">
+                <!-- Assembled items appear here -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Ingredient Selector Row -->
+          <div class="ingredients-bank-title">Tap to add ingredients in sequence:</div>
+          <div id="ingredients-bank" class="ingredients-bank">
+            <button class="ingredient-btn" data-ingredient="Parotta" onclick="addIngredient('Parotta')">🥞 Parotta</button>
+            <button class="ingredient-btn" data-ingredient="Egg" onclick="addIngredient('Egg')">🥚 Egg</button>
+            <button class="ingredient-btn" data-ingredient="Salna" onclick="addIngredient('Salna')">🍲 Salna</button>
+            <button class="ingredient-btn" data-ingredient="Chili" onclick="addIngredient('Chili')">🌶️ Chili</button>
+            <button class="ingredient-btn" data-ingredient="Onion" onclick="addIngredient('Onion')">🧅 Onion</button>
+          </div>
+
+          <div class="captcha-actions">
+            <button class="btn btn-secondary btn-sm" onclick="resetCaptcha()">Throw in Trash (Reset)</button>
+            <button id="verify-captcha-btn" class="btn btn-primary" onclick="verifyCaptcha()" disabled>Serve Kothu Parotta</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Script -->
+  <script src="app.js"></script>
+</body>
+</html>
